@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yalla Survey</title>
-<meta property="og:title" content="Yalla Survey">
-<meta name="description" content="Yalla Survey - share your Egypt travel experience in 5 minutes">
+<title>Survey</title>
+<meta property="og:title" content="Survey">
+<meta name="description" content="Survey - share your Egypt travel experience in 5 minutes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <style>
@@ -341,7 +341,7 @@ form.addEventListener("submit",async e=>{e.preventDefault();const u=t().ui,miss=
  if(miss.length){const p=AID.includes(miss[0])?1:2+BID.findIndex(b=>b[2].includes(miss[0]))-(BID.findIndex(b=>b[2].includes(miss[0]))===4?1:0);go(p);setTimeout(()=>{const m=missingIn();m.forEach(el=>el.classList.add("missing"));form.querySelector(".msg").textContent=u.missing(m.length);if(m[0])m[0].scrollIntoView({behavior:"smooth",block:"center"})},350);return}
  form.querySelector(".msg").textContent=u.saving;
  const d={};for(const k of REQ)d[k]=ans[k];d.open1=open1.trim();d.open2=open2.trim();d.lang=lang;
- let saved=false;try{const r=await fetch("https://formsubmit.co/ajax/tamerrabee@live.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Yalla Survey - new response",_template:"table",_captcha:"false",...d,submittedAt:new Date().toISOString()})});const j=await r.json().catch(()=>({}));saved=r.ok&&String(j.success)!=="false"}catch(err){}
+ let saved=false;try{const r=await fetch("https://formsubmit.co/ajax/tamerrabee@live.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Survey - new response",_template:"table",_captcha:"false",...d,submittedAt:new Date().toISOString()})});const j=await r.json().catch(()=>({}));saved=r.ok&&String(j.success)!=="false"}catch(err){}
  form.innerHTML=`<section class="page on"><div class="card thanks" role="status"><div class="seal"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>
  <h2>${esc(u.thanks)}</h2><p>${esc(saved?u.saved:u.complete)}</p>${saved?"":`<div><p>${esc(u.copyInfo)}</p><pre id="answerText">${esc(answerText(d))}</pre><button class="primary" id="copyBtn" type="button">${esc(u.copyBtn)}</button> <span id="copied"></span></div>`}
  <p style="margin-top:18px"><button class="ghost" id="again" type="button">${esc(u.again)}</button></p></div></section>`;
